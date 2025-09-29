@@ -143,6 +143,16 @@ TOOLS = [WebSearchTool, MakeDocxTool, MakeUITool]
 # =========================
 # 3) 공용 유틸
 # =========================
+def load_prompt(prompt_file: str) -> str:
+    """프롬프트 파일을 읽어서 반환"""
+    prompt_path = Path(__file__).parent / "prompts" / prompt_file
+    try:
+        return prompt_path.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        print(f"Warning: 프롬프트 파일을 찾을 수 없습니다: {prompt_path}")
+        return ""
+
+
 def append_msg(state: GraphState, role: str, name: str, content: str):
     state["conv"]["messages"].append({"role": role, "name": name, "content": content})
 
@@ -152,12 +162,8 @@ def render_chat_history(state: GraphState) -> List[Any]:
     LangChain 메시지 객체로 변환.
     - system 하나 고정 + 나머지 user/assistant를 순서대로.
     """
-    msgs = [SystemMessage(
-        content=(
-            "당신은 팀 아이스브레이킹을 진행하고 역할을 합리적으로 배분하는 조력자입니다. "
-            "간결하고 협조적으로 대화하세요. 필요한 경우 도구(web_search, make_docx, make_ui)를 사용합니다."
-        )
-    )]
+    system_prompt = load_prompt("system_prompt.txt")
+    msgs = [SystemMessage(content=system_prompt)]
     for m in state["conv"]["messages"]:
         if m["role"] == "user":
             msgs.append(HumanMessage(content=f'{m["name"]}: {m["content"]}'))
@@ -172,23 +178,18 @@ def render_chat_history(state: GraphState) -> List[Any]:
 # =========================
 # 4) 노드 구현 (에이전트별)
 # =========================
-def facilitator_node(state: GraphState) -> GraphState:
+def teamlead_node(state: GraphState) -> GraphState:
     """
-    아이스브레이킹 질문 → 자기소개 유도 → 역할 힌트 탐색.
+    팀장: 아이스브레이킹 질문 → 자기소개 유도 → 역할 힌트 탐색.
     필요 시 web_search 사용 가능(예: '해커톤 역할 best practice').
     """
     model = get_model().bind_tools(TOOLS)
     history = render_chat_history(state)
     topic = state["world"]["topic"]
-    prompt = (
-        f"주제: {topic}. 지금은 아이스브레이킹 단계입니다.\n"
-        "- 팀원들에게 짧게 자기소개(기술 강점/흥미/하고 싶은 역할)를 부탁하고, "
-        "한 번에 두 사람까지만 발언권을 줍니다.\n"
-        "- 필요하면 web_search로 '해커톤 팀 역할 분배 best practice'를 간단히 찾아 요약해도 됩니다.\n"
-        "- 대답은 짧고 또렷하게."
-    )
+    prompt_template = load_prompt("teamlead_prompt.txt")
+    prompt = prompt_template.format(topic=topic)
     resp = model.invoke(history + [HumanMessage(content=prompt)])
-    append_msg(state, "assistant", "Facilitator", resp.content)
+    append_msg(state, "assistant", "TeamLead", resp.content)
     state["step"] = "member1"
     state["turn"] += 1
     return state
@@ -198,10 +199,8 @@ def member1_node(state: GraphState) -> GraphState:
     model = get_model()
     history = render_chat_history(state)
     name = state["world"]["members"][1]  # Member1
-    prompt = (
-        f"{name}의 차례입니다. 간단 자기소개와 강점 2개, 선호 역할 1개를 한국어로 말하세요. "
-        "너무 길지 않게(3문장 이내)."
-    )
+    prompt_template = load_prompt("member_prompt.txt")
+    prompt = prompt_template.format(name=name)
     resp = model.invoke(history + [HumanMessage(content=prompt)])
     append_msg(state, "assistant", name, resp.content)
     state["step"] = "member2"
@@ -213,10 +212,8 @@ def member2_node(state: GraphState) -> GraphState:
     model = get_model()
     history = render_chat_history(state)
     name = state["world"]["members"][2]  # Member2
-    prompt = (
-        f"{name}의 차례입니다. 간단 자기소개와 강점 2개, 선호 역할 1개를 한국어로 말하세요. "
-        "너무 길지 않게(3문장 이내)."
-    )
+    prompt_template = load_prompt("member_prompt.txt")
+    prompt = prompt_template.format(name=name)
     resp = model.invoke(history + [HumanMessage(content=prompt)])
     append_msg(state, "assistant", name, resp.content)
     state["step"] = "scribe"
@@ -231,13 +228,7 @@ def scribe_node(state: GraphState) -> GraphState:
     """
     model = get_model().bind_tools([MakeDocxTool, MakeUITool])
     history = render_chat_history(state)
-    prompt = (
-        "지금까지 대화를 3줄로 요약하고, 다음 JSON 형식으로 역할 제안만 출력하세요.\n"
-        "형식 예시:\n"
-        "{\n  \"Member1\": \"Frontend\",\n  \"Member2\": \"ML Research\"\n}\n"
-        "TeamLead(진행자/결정자)는 이미 존재한다고 가정.\n"
-        "출력 순서: 먼저 3줄 요약, 다음 줄에 JSON만 단독으로."
-    )
+    prompt = load_prompt("scribe_prompt.txt")
     resp = model.invoke(history + [HumanMessage(content=prompt)])
     append_msg(state, "assistant", "Scribe", resp.content)
 
@@ -280,7 +271,7 @@ def router(state: GraphState) -> str:
     """
     step = state["step"]
     if step == "facilitate":
-        return "facilitator"
+        return "teamlead"
     if step == "member1":
         return "member1"
     if step == "member2":
@@ -295,13 +286,13 @@ def router(state: GraphState) -> str:
 # =========================
 def build_graph():
     graph = StateGraph(GraphState)
-    graph.add_node("facilitator", facilitator_node)
+    graph.add_node("teamlead", teamlead_node)
     graph.add_node("member1", member1_node)
     graph.add_node("member2", member2_node)
     graph.add_node("scribe", scribe_node)
 
-    graph.set_entry_point("facilitator")
-    graph.add_conditional_edges("facilitator", router, {"member1": "member1"})
+    graph.set_entry_point("teamlead")
+    graph.add_conditional_edges("teamlead", router, {"member1": "member1"})
     graph.add_conditional_edges("member1", router, {"member2": "member2"})
     graph.add_conditional_edges("member2", router, {"scribe": "scribe"})
     graph.add_conditional_edges("scribe", router, {END: END})
