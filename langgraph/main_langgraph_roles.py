@@ -70,51 +70,363 @@ def tool_web_search(query: str, k: int = 3) -> str:
     return "검색 결과:\n" + "\n".join(results[:k]) if results else "검색 결과 없음"
 
 
-def tool_make_docx(summary: str, outdir: str = "./artifacts") -> str:
+def tool_make_docx(summary: str, roles_json: Dict[str, str] = None, outdir: str = "./artifacts") -> str:
     """
-    중간 산출물: 역할 합의/한줄요약을 docx로 저장.
+    고품질 팀 역할 문서 생성: 상세한 포맷팅과 구조화된 내용
     """
     Path(outdir).mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     path = Path(outdir) / f"team_roles_{ts}.docx"
+    
     doc = Document()
-    doc.add_heading("Team Roles (Icebreaking Outcome)", level=1)
-    doc.add_paragraph(summary)
-    doc.add_paragraph(f"Created at: {datetime.now().isoformat()}")
+    
+    # 제목 스타일링
+    title = doc.add_heading("팀 역할 배정 보고서", level=1)
+    title.alignment = 1  # 가운데 정렬
+    
+    # 부제목
+    subtitle = doc.add_heading("아이스브레이킹 결과 및 역할 합의", level=2)
+    
+    # 생성 정보
+    info_para = doc.add_paragraph()
+    info_para.add_run("생성일시: ").bold = True
+    info_para.add_run(datetime.now().strftime("%Y년 %m월 %d일 %H시 %M분"))
+    info_para.add_run("\n문서 유형: ").bold = True
+    info_para.add_run("팀 빌딩 및 역할 배정 결과서")
+    
+    # 구분선
+    doc.add_paragraph("─" * 50)
+    
+    # 요약 섹션
+    doc.add_heading("📋 아이스브레이킹 요약", level=2)
+    summary_para = doc.add_paragraph(summary)
+    summary_para.alignment = 0  # 왼쪽 정렬
+    
+    # 역할 배정 섹션
+    if roles_json:
+        doc.add_heading("👥 팀 역할 배정", level=2)
+        
+        # 역할 테이블 생성
+        table = doc.add_table(rows=1, cols=3)
+        table.style = 'Table Grid'
+        
+        # 헤더
+        hdr_cells = table.rows[0].cells
+        hdr_cells[0].text = '팀원'
+        hdr_cells[1].text = '배정 역할'
+        hdr_cells[2].text = '담당 영역'
+        
+        # 헤더 스타일링
+        for cell in hdr_cells:
+            for paragraph in cell.paragraphs:
+                for run in paragraph.runs:
+                    run.bold = True
+        
+        # 역할 데이터 추가
+        role_descriptions = {
+            "프로젝트 관리": "전체 프로젝트 기획 및 일정 관리",
+            "디자인": "UI/UX 디자인 및 사용자 경험 설계",
+            "프론트엔드": "사용자 인터페이스 개발",
+            "백엔드": "서버 및 데이터베이스 개발",
+            "ML Research": "머신러닝 모델 연구 및 개발",
+            "데이터 분석": "데이터 수집, 분석 및 시각화",
+            "QA": "품질 보증 및 테스트",
+            "DevOps": "배포 및 인프라 관리"
+        }
+        
+        for name, role in roles_json.items():
+            row_cells = table.add_row().cells
+            row_cells[0].text = name
+            row_cells[1].text = role
+            row_cells[2].text = role_descriptions.get(role, "상세 담당 영역 미정")
+    
+    # 추가 섹션
+    doc.add_heading("📝 다음 단계", level=2)
+    next_steps = doc.add_paragraph()
+    next_steps.add_run("1. ").bold = True
+    next_steps.add_run("각 역할별 세부 업무 계획 수립\n")
+    next_steps.add_run("2. ").bold = True
+    next_steps.add_run("팀 커뮤니케이션 채널 설정\n")
+    next_steps.add_run("3. ").bold = True
+    next_steps.add_run("정기 미팅 일정 조율\n")
+    next_steps.add_run("4. ").bold = True
+    next_steps.add_run("프로젝트 마일스톤 정의")
+    
+    # 푸터
+    doc.add_paragraph("─" * 50)
+    footer = doc.add_paragraph()
+    footer.add_run("이 문서는 AI 기반 팀 빌딩 도구로 자동 생성되었습니다.").italic = True
+    footer.alignment = 1  # 가운데 정렬
+    
     doc.save(path.as_posix())
     return path.as_posix()
 
 
-def tool_make_ui(roles_json: Dict[str, str], outdir: str = "./artifacts") -> str:
+def tool_make_ui(roles_json: Dict[str, str], summary: str = "", outdir: str = "./artifacts") -> str:
     """
-    간단 시각화: HTML/CSS로 역할 보드 생성. (정적 파일)
+    고품질 대시보드: 현대적이고 반응형 HTML/CSS로 역할 보드 생성
     """
     Path(outdir).mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     path = Path(outdir) / f"roles_board_{ts}.html"
-    # 아주 단순한 스타일 (CDN 없이 인라인)
+    
+    # 역할별 색상 매핑
+    role_colors = {
+        "프로젝트 관리": "#3B82F6",  # 파란색
+        "디자인": "#EC4899",         # 핑크색
+        "프론트엔드": "#10B981",     # 초록색
+        "백엔드": "#F59E0B",         # 주황색
+        "ML Research": "#8B5CF6",    # 보라색
+        "데이터 분석": "#06B6D4",    # 청록색
+        "QA": "#EF4444",             # 빨간색
+        "DevOps": "#6B7280"          # 회색
+    }
+    
+    # 역할별 아이콘
+    role_icons = {
+        "프로젝트 관리": "📊",
+        "디자인": "🎨",
+        "프론트엔드": "💻",
+        "백엔드": "⚙️",
+        "ML Research": "🤖",
+        "데이터 분석": "📈",
+        "QA": "🔍",
+        "DevOps": "🚀"
+    }
+    
+    # 역할별 설명
+    role_descriptions = {
+        "프로젝트 관리": "전체 프로젝트 기획 및 일정 관리",
+        "디자인": "UI/UX 디자인 및 사용자 경험 설계",
+        "프론트엔드": "사용자 인터페이스 개발",
+        "백엔드": "서버 및 데이터베이스 개발",
+        "ML Research": "머신러닝 모델 연구 및 개발",
+        "데이터 분석": "데이터 수집, 분석 및 시각화",
+        "QA": "품질 보증 및 테스트",
+        "DevOps": "배포 및 인프라 관리"
+    }
+    
+    # 역할 카드 생성
+    role_cards = "\n".join([
+        f'''<div class="role-card" style="border-left: 4px solid {role_colors.get(role, "#6B7280")};">
+            <div class="role-header">
+                <span class="role-icon">{role_icons.get(role, "👤")}</span>
+                <span class="member-name">{name}</span>
+            </div>
+            <div class="role-title">{role}</div>
+            <div class="role-description">{role_descriptions.get(role, "상세 담당 영역 미정")}</div>
+        </div>'''
+        for name, role in roles_json.items()
+    ])
+    
+    # 고급 CSS 스타일
     css = """
-    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; background: #f7fafc; padding: 24px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-    .title { font-weight: 800; font-size: 20px; margin-bottom: 12px; }
-    .role { display:flex; justify-content: space-between; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; background: #f8fafc; }
-    .muted { color: #64748b; font-size: 12px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        color: #333;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+    }
+    
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+    
+    .content {
+        padding: 40px;
+    }
+    
+    .summary-section {
+        background: #f8fafc;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+        border-left: 5px solid #3B82F6;
+    }
+    
+    .summary-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #1e40af;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .summary-text {
+        line-height: 1.6;
+        color: #4b5563;
+    }
+    
+    .roles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .role-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .role-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .role-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .role-icon {
+        font-size: 1.5rem;
+    }
+    
+    .member-name {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #1f2937;
+    }
+    
+    .role-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 10px;
+    }
+    
+    .role-description {
+        color: #6b7280;
+        line-height: 1.5;
+        font-size: 0.95rem;
+    }
+    
+    .footer {
+        background: #f9fafb;
+        padding: 20px;
+        text-align: center;
+        color: #6b7280;
+        border-top: 1px solid #e5e7eb;
+    }
+    
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 20px;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #3B82F6;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        color: #6b7280;
+        margin-top: 5px;
+    }
+    
+    @media (max-width: 768px) {
+        .header h1 { font-size: 2rem; }
+        .content { padding: 20px; }
+        .roles-grid { grid-template-columns: 1fr; }
+        .stats { flex-direction: column; gap: 15px; }
+    }
     """
-    rows = "\n".join(
-        [f'<div class="role"><span>{name}</span><strong>{role}</strong></div>'
-         for name, role in roles_json.items()]
-    )
-    html = f"""<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>Team Roles</title>
-<style>{css}</style></head>
+    
+    # 통계 정보
+    total_members = len(roles_json)
+    unique_roles = len(set(roles_json.values()))
+    
+    html = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>팀 역할 대시보드</title>
+    <style>{css}</style>
+</head>
 <body>
-  <div class="card">
-    <div class="title">팀 역할 보드</div>
-    <div class="muted">아이스브레이킹을 통해 합의된 롤</div>
-    {rows}
-  </div>
-  <div class="muted">Generated at {datetime.now().isoformat()}</div>
-</body></html>"""
+    <div class="container">
+        <div class="header">
+            <h1>🎯 팀 역할 대시보드</h1>
+            <p>아이스브레이킹을 통해 합의된 팀 역할 배정</p>
+        </div>
+        
+        <div class="content">
+            {f'<div class="summary-section"><div class="summary-title">📋 아이스브레이킹 요약</div><div class="summary-text">{summary}</div></div>' if summary else ''}
+            
+            <div class="roles-grid">
+                {role_cards}
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">{total_members}</div>
+                    <div class="stat-label">총 팀원</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{unique_roles}</div>
+                    <div class="stat-label">역할 유형</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{datetime.now().strftime("%m/%d")}</div>
+                    <div class="stat-label">생성일</div>
+                </div>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9rem;">
+                🤖 AI 기반 팀 빌딩 도구로 자동 생성 | {datetime.now().strftime("%Y년 %m월 %d일 %H시 %M분")}
+            </p>
+        </div>
+    </div>
+</body>
+</html>"""
+    
     path.write_text(html, encoding="utf-8")
     return path.as_posix()
 
@@ -242,17 +554,20 @@ def scribe_node(state: GraphState) -> GraphState:
         except Exception:
             roles_map = {}
 
-    # 산출물 생성 (docx, html)
+    # 산출물 생성 (docx, html) - 개선된 버전
     if roles_map:
-        # 오타 수정: "아이스브레이킹"
-        summary_text = "아이스브레이킹 요약 및 역할 배정 초안:\n" + resp.content
-        docx_path = tool_make_docx(summary_text)
-        ui_path = tool_make_ui(roles_map)
+        # 요약 텍스트 추출 (JSON 제외)
+        summary_text = resp.content.split('{')[0].strip() if '{' in resp.content else resp.content
+        
+        # 고품질 문서 생성
+        docx_path = tool_make_docx(summary_text, roles_map)
+        ui_path = tool_make_ui(roles_map, summary_text)
+        
         state["world"]["roles"].update(roles_map)
         state["world"]["artifacts"]["docx"] = docx_path
         state["world"]["artifacts"]["ui"] = ui_path
-        append_msg(state, "tool", "make_docx", f"생성됨: {docx_path}")
-        append_msg(state, "tool", "make_ui", f"생성됨: {ui_path}")
+        append_msg(state, "tool", "make_docx", f"고품질 문서 생성됨: {docx_path}")
+        append_msg(state, "tool", "make_ui", f"대시보드 생성됨: {ui_path}")
     else:
         append_msg(state, "tool", "make_docx", "JSON 파싱 실패로 문서 생성 생략")
         append_msg(state, "tool", "make_ui", "JSON 파싱 실패로 UI 생성 생략")
