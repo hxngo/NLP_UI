@@ -647,7 +647,8 @@ if __name__ == "__main__":
 
     print("=== 대화 로그 ===")
     for m in final["conv"]["messages"]:
-        print(f"[{m['role']}] {m['name']}: {m['content'][:400]}")
+        print(f"[{m['role']}] {m['name']}: {m['content']}")
+        print("-" * 80)  # 구분선 추가
 
     print("\n=== 역할 배정(초안) ===")
     print(final["world"]["roles"])
