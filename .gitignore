@@ -1,5 +1,6 @@
 # Artifacts 폴더 제외 (생성된 문서 및 HTML 파일들)
 langgraph/artifacts/
+backend/test/artifacts/
 
 # Python 관련
 __pycache__/
