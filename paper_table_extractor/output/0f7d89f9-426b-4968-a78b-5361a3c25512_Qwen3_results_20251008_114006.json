@@ -1,0 +1,876 @@
+{
+  "paper_info": {
+    "file_path": "/app/temp/0f7d89f9-426b-4968-a78b-5361a3c25512_Qwen3.pdf",
+    "file_name": "0f7d89f9-426b-4968-a78b-5361a3c25512_Qwen3.pdf",
+    "total_pages": 35,
+    "total_tables": 4,
+    "metadata": {
+      "format": "PDF 1.5",
+      "title": "",
+      "author": "",
+      "subject": "",
+      "keywords": "",
+      "creator": "LaTeX with hyperref",
+      "producer": "pdfTeX-1.40.25",
+      "creationDate": "D:20250515004435Z",
+      "modDate": "D:20250515004435Z",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "tables": [
+    {
+      "table_id": "table_9_0",
+      "page_number": 9,
+      "table_index": 0,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 2,
+        "columns": 1,
+        "headers": [
+          "Stage1 Stage2\nBaseModels\nLong-CoTColdStart ReasoningRL\nStage3 Stage4 Qwen3-235B-A22B\nThinkingModeFusion GeneralRL Qwen3-32B\nFlagship Models"
+        ],
+        "data_rows": [
+          [
+            "Lightweight Models\nQwen3-30B-A3B\nBaseModels Strong-to-WeakDistillation\n14B/8B/4B/1.7B/0.6B"
+          ]
+        ],
+        "column_types": [
+          "numeric"
+        ],
+        "has_merged_cells": false
+      },
+      "metrics": [],
+      "hyperparameters": [
+        {
+          "name": "learning_rate",
+          "value": "Lightweight Models\nQwen3-30B-A3B\nBaseModels Strong-to-WeakDistillation\n14B/8B/4B/1.7B/0.6B",
+          "row_index": 0,
+          "column_index": 0,
+          "header": "Stage1 Stage2\nBaseModels\nLong-CoTColdStart ReasoningRL\nStage3 Stage4 Qwen3-235B-A22B\nThinkingModeFusion GeneralRL Qwen3-32B\nFlagship Models",
+          "raw_value": "Lightweight Models\nQwen3-30B-A3B\nBaseModels Strong-to-WeakDistillation\n14B/8B/4B/1.7B/0.6B",
+          "confidence": 0.7
+        }
+      ],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          "Stage1 Stage2\nBaseModels\nLong-CoTColdStart ReasoningRL\nStage3 Stage4 Qwen3-235B-A22B\nThinkingModeFusion GeneralRL Qwen3-32B\nFlagship Models"
+        ],
+        [
+          "Lightweight Models\nQwen3-30B-A3B\nBaseModels Strong-to-WeakDistillation\n14B/8B/4B/1.7B/0.6B"
+        ]
+      ]
+    },
+    {
+      "table_id": "table_20_0",
+      "page_number": 20,
+      "table_index": 0,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 17,
+        "columns": 10,
+        "headers": [
+          "",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "",
+          null,
+          ""
+        ],
+        "data_rows": [
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "",
+            "",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ],
+          [
+            "",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "",
+            null,
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            null,
+            "",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "",
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ],
+          [
+            null,
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            null,
+            null
+          ]
+        ],
+        "column_types": [
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text"
+        ],
+        "has_merged_cells": true
+      },
+      "metrics": [],
+      "hyperparameters": [],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          "",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "",
+          null,
+          ""
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "",
+          "",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ],
+        [
+          "",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "",
+          null,
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          null,
+          null,
+          "",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "",
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ],
+        [
+          null,
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          "",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "table_id": "table_20_1",
+      "page_number": 20,
+      "table_index": 1,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 9,
+        "columns": 7,
+        "headers": [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "data_rows": [
+          [
+            null,
+            "",
+            "",
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "column_types": [
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text"
+        ],
+        "has_merged_cells": true
+      },
+      "metrics": [],
+      "hyperparameters": [],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          null,
+          "",
+          "",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "table_id": "table_20_2",
+      "page_number": 20,
+      "table_index": 2,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 7,
+        "columns": 7,
+        "headers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "data_rows": [
+          [
+            null,
+            "",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            null,
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "column_types": [
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text",
+          "text"
+        ],
+        "has_merged_cells": true
+      },
+      "metrics": [],
+      "hyperparameters": [],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          null,
+          "",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          null,
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "experiments": [],
+  "processing_info": {
+    "timestamp": "2025-10-08 11:40:06",
+    "pipeline_version": "1.0.0",
+    "llm_used": false
+  }
+}

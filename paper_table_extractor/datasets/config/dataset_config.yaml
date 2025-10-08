@@ -1,0 +1,8 @@
+# Dataset build configuration
+raw_dir: datasets/raw
+processed_dir: datasets/processed
+output_jsonl: datasets/processed/train.jsonl
+min_confidence: 0.0
+max_samples_per_paper: 50
+include_context: true
+schema_version: v0.1

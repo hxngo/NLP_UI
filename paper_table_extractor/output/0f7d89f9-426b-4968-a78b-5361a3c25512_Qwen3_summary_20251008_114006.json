@@ -1,0 +1,62 @@
+{
+  "paper_info": {
+    "file_path": "/app/temp/0f7d89f9-426b-4968-a78b-5361a3c25512_Qwen3.pdf",
+    "file_name": "0f7d89f9-426b-4968-a78b-5361a3c25512_Qwen3.pdf",
+    "total_pages": 35,
+    "total_tables": 4,
+    "metadata": {
+      "format": "PDF 1.5",
+      "title": "",
+      "author": "",
+      "subject": "",
+      "keywords": "",
+      "creator": "LaTeX with hyperref",
+      "producer": "pdfTeX-1.40.25",
+      "creationDate": "D:20250515004435Z",
+      "modDate": "D:20250515004435Z",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "statistics": {
+    "total_tables": 4,
+    "total_experiments": 0,
+    "total_metrics": 0,
+    "total_hyperparameters": 0
+  },
+  "table_summary": [
+    {
+      "table_id": "table_9_0",
+      "page_number": 9,
+      "rows": 2,
+      "columns": 1,
+      "metrics_count": 0,
+      "hyperparameters_count": 1
+    },
+    {
+      "table_id": "table_20_0",
+      "page_number": 20,
+      "rows": 17,
+      "columns": 10,
+      "metrics_count": 0,
+      "hyperparameters_count": 0
+    },
+    {
+      "table_id": "table_20_1",
+      "page_number": 20,
+      "rows": 9,
+      "columns": 7,
+      "metrics_count": 0,
+      "hyperparameters_count": 0
+    },
+    {
+      "table_id": "table_20_2",
+      "page_number": 20,
+      "rows": 7,
+      "columns": 7,
+      "metrics_count": 0,
+      "hyperparameters_count": 0
+    }
+  ],
+  "experiment_summary": []
+}

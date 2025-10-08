@@ -1,0 +1,300 @@
+{
+  "paper_info": {
+    "file_path": "datasets/raw/pavlik_studentmodels_2013.pdf",
+    "file_name": "pavlik_studentmodels_2013.pdf",
+    "total_pages": 30,
+    "total_tables": 4,
+    "metadata": {
+      "format": "PDF 1.4",
+      "title": "",
+      "author": "",
+      "subject": "",
+      "keywords": "",
+      "creator": "pdftk 2.01 - www.pdftk.com",
+      "producer": "itext-paulo-155 (itextpdf.sf.net-lowagie.com)",
+      "creationDate": "D:20131023183458-05'00'",
+      "modDate": "D:20131023183458-05'00'",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "tables": [
+    {
+      "table_id": "table_4_0",
+      "page_number": 4,
+      "table_index": 0,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 3,
+        "columns": 2,
+        "headers": [
+          null,
+          "xample-tracing tutors are capable of sophisticated tutoring behaviors; they provide step-by-step"
+        ],
+        "data_rows": [
+          [
+            "guidance on complex problems while recognizing multiple student strategies and (where needed)",
+            null
+          ],
+          [
+            "maintaining multiple interpretations of student behavior",
+            null
+          ]
+        ],
+        "column_types": [
+          "text",
+          "text"
+        ],
+        "has_merged_cells": true
+      },
+      "metrics": [],
+      "hyperparameters": [],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          null,
+          "xample-tracing tutors are capable of sophisticated tutoring behaviors; they provide step-by-step"
+        ],
+        [
+          "guidance on complex problems while recognizing multiple student strategies and (where needed)",
+          null
+        ],
+        [
+          "maintaining multiple interpretations of student behavior",
+          null
+        ]
+      ]
+    },
+    {
+      "table_id": "table_13_0",
+      "page_number": 13,
+      "table_index": 0,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 4,
+        "columns": 1,
+        "headers": [
+          "repetitions may actually be needed to transition from one type to another. So, while knowledge space"
+        ],
+        "data_rows": [
+          [
+            "student models provide a nice example of branching, this student modeling method, while parsimonious,"
+          ],
+          [
+            "could be made more flexible if the permitted pedagogical inferences were allowed to be more complex as"
+          ],
+          [
+            "a function of the student’s history of performance."
+          ]
+        ],
+        "column_types": [
+          "text"
+        ],
+        "has_merged_cells": false
+      },
+      "metrics": [],
+      "hyperparameters": [],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          "repetitions may actually be needed to transition from one type to another. So, while knowledge space"
+        ],
+        [
+          "student models provide a nice example of branching, this student modeling method, while parsimonious,"
+        ],
+        [
+          "could be made more flexible if the permitted pedagogical inferences were allowed to be more complex as"
+        ],
+        [
+          "a function of the student’s history of performance."
+        ]
+      ]
+    },
+    {
+      "table_id": "table_14_0",
+      "page_number": 14,
+      "table_index": 0,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 9,
+        "columns": 1,
+        "headers": [
+          "Systems other than ALEKS have also been developed, most notably the work on the Catalyst system for"
+        ],
+        "data_rows": [
+          [
+            "chemistry (Arasasingham, Martorell & McIntire, 2011; Arasasingham, Taagepera, Potter, Martorell &"
+          ],
+          [
+            "Lonjers, 2005). This system seems to be quite effective, but relies on a strategy of breaking the"
+          ],
+          [
+            "knowledge space up into different representational foci, including numeric, symbolic, and visual problem"
+          ],
+          [
+            "types so as to be able to plan learning precedence relations that include attention to integrated"
+          ],
+          [
+            "representations of the content for the students. We might speculate that this improves effectiveness based"
+          ],
+          [
+            "on research on multiple representations, making it difficult to assess the pure contribution of the model."
+          ],
+          [
+            "Student modeling with knowledge spaces appears to be a fertile area to the point where other independent"
+          ],
+          [
+            "groups are contributing significantly to development of the techniques (Albert & Lukas, 1999)."
+          ]
+        ],
+        "column_types": [
+          "text"
+        ],
+        "has_merged_cells": false
+      },
+      "metrics": [],
+      "hyperparameters": [],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          "Systems other than ALEKS have also been developed, most notably the work on the Catalyst system for"
+        ],
+        [
+          "chemistry (Arasasingham, Martorell & McIntire, 2011; Arasasingham, Taagepera, Potter, Martorell &"
+        ],
+        [
+          "Lonjers, 2005). This system seems to be quite effective, but relies on a strategy of breaking the"
+        ],
+        [
+          "knowledge space up into different representational foci, including numeric, symbolic, and visual problem"
+        ],
+        [
+          "types so as to be able to plan learning precedence relations that include attention to integrated"
+        ],
+        [
+          "representations of the content for the students. We might speculate that this improves effectiveness based"
+        ],
+        [
+          "on research on multiple representations, making it difficult to assess the pure contribution of the model."
+        ],
+        [
+          "Student modeling with knowledge spaces appears to be a fertile area to the point where other independent"
+        ],
+        [
+          "groups are contributing significantly to development of the techniques (Albert & Lukas, 1999)."
+        ]
+      ]
+    },
+    {
+      "table_id": "table_14_1",
+      "page_number": 14,
+      "table_index": 1,
+      "bbox": null,
+      "confidence": 1.0,
+      "structure": {
+        "rows": 10,
+        "columns": 1,
+        "headers": [
+          "Intelligent tutoring frameworks like GIFT should certainly include support for knowledge space student"
+        ],
+        "data_rows": [
+          [
+            "modeling. Knowledge space student modeling uses the structure of the domain (perhaps represented by a"
+          ],
+          [
+            "matrix of problem to problem relationships) to assess where the students are in that domain (the student"
+          ],
+          [
+            "model). In GIFT the Q-matrix formalism might be expanded to include matrices that encode precedence"
+          ],
+          [
+            "relations, perhaps by referring to the matrix as the “domain map.” The student model using knowledge"
+          ],
+          [
+            "space computes a likelihood across the possible states of the domain map based on some prior"
+          ],
+          [
+            "assessment. While the procedure of updating the likelihood seems like it will be conceptually complex, it"
+          ],
+          [
+            "also appears analogous to the process of inference in the overlay models that results in an update to their"
+          ],
+          [
+            "long-term model quantities. In both cases (knowledge spaces and overlay models), the system makes"
+          ],
+          [
+            "pedagogical inferences based on some numeric representation of the long-term student model state."
+          ]
+        ],
+        "column_types": [
+          "text"
+        ],
+        "has_merged_cells": false
+      },
+      "metrics": [],
+      "hyperparameters": [],
+      "validation": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "suggestions": []
+      },
+      "raw_data": [
+        [
+          "Intelligent tutoring frameworks like GIFT should certainly include support for knowledge space student"
+        ],
+        [
+          "modeling. Knowledge space student modeling uses the structure of the domain (perhaps represented by a"
+        ],
+        [
+          "matrix of problem to problem relationships) to assess where the students are in that domain (the student"
+        ],
+        [
+          "model). In GIFT the Q-matrix formalism might be expanded to include matrices that encode precedence"
+        ],
+        [
+          "relations, perhaps by referring to the matrix as the “domain map.” The student model using knowledge"
+        ],
+        [
+          "space computes a likelihood across the possible states of the domain map based on some prior"
+        ],
+        [
+          "assessment. While the procedure of updating the likelihood seems like it will be conceptually complex, it"
+        ],
+        [
+          "also appears analogous to the process of inference in the overlay models that results in an update to their"
+        ],
+        [
+          "long-term model quantities. In both cases (knowledge spaces and overlay models), the system makes"
+        ],
+        [
+          "pedagogical inferences based on some numeric representation of the long-term student model state."
+        ]
+      ]
+    }
+  ],
+  "experiments": [],
+  "processing_info": {
+    "timestamp": "2025-10-07 06:58:45",
+    "pipeline_version": "1.0.0",
+    "llm_used": false
+  }
+}

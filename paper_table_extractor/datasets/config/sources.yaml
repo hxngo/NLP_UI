@@ -1,0 +1,42 @@
+# Dataset sources for 1st-stage preparation (layout/table detection)
+# DocBank, TableBank, PubLayNet
+
+DocBank:
+  # Official: https://doc-analysis.github.io/docbank-page/
+  # Mirror or manual download may be required due to size
+  enabled: true
+  parts:
+    - name: DocBank_500K_ori  # page-level annotations
+      url: https://doc-analysis.github.io/docbank-page/
+      note: "Large dataset; manual download recommended. Place under datasets/raw/DocBank"
+  target_dir: datasets/raw/DocBank
+
+TableBank:
+  # Official: https://github.com/doc-analysis/TableBank
+  enabled: true
+  parts:
+    - name: tablebank_latex_train
+      url: https://drive.google.com/uc?id=1dJYdTq2sI6xq8F6xw4yBqQx1vG5zO5rS
+      note: "Google Drive; use gdown."
+    - name: tablebank_latex_test
+      url: https://drive.google.com/uc?id=1s86jK1k3ZQ1Vv9j3mYq5o4tJmQkqk5mC
+      note: "Google Drive; use gdown."
+    - name: tablebank_word_train
+      url: https://drive.google.com/uc?id=1suv6r0d4m9S33w0v8Qn0w9bH1tZQbJ8V
+      note: "Google Drive; use gdown."
+    - name: tablebank_word_test
+      url: https://drive.google.com/uc?id=1bX3m1kXK3YhJxJzv7mP6xU2dF0aLB0jG
+      note: "Google Drive; use gdown."
+  target_dir: datasets/raw/TableBank
+
+PubLayNet:
+  # Official: https://github.com/ibm-aur-nlp/PubLayNet
+  enabled: true
+  parts:
+    - name: publaynet_train
+      url: https://developer.ibm.com/exchanges/data/all/publaynet/
+      note: "Registration may be required; large MS-COCO format."
+    - name: publaynet_val
+      url: https://developer.ibm.com/exchanges/data/all/publaynet/
+      note: "Same portal; large."
+  target_dir: datasets/raw/PubLayNet

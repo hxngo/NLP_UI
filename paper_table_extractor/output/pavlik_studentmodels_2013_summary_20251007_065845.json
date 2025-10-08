@@ -1,0 +1,62 @@
+{
+  "paper_info": {
+    "file_path": "datasets/raw/pavlik_studentmodels_2013.pdf",
+    "file_name": "pavlik_studentmodels_2013.pdf",
+    "total_pages": 30,
+    "total_tables": 4,
+    "metadata": {
+      "format": "PDF 1.4",
+      "title": "",
+      "author": "",
+      "subject": "",
+      "keywords": "",
+      "creator": "pdftk 2.01 - www.pdftk.com",
+      "producer": "itext-paulo-155 (itextpdf.sf.net-lowagie.com)",
+      "creationDate": "D:20131023183458-05'00'",
+      "modDate": "D:20131023183458-05'00'",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "statistics": {
+    "total_tables": 4,
+    "total_experiments": 0,
+    "total_metrics": 0,
+    "total_hyperparameters": 0
+  },
+  "table_summary": [
+    {
+      "table_id": "table_4_0",
+      "page_number": 4,
+      "rows": 3,
+      "columns": 2,
+      "metrics_count": 0,
+      "hyperparameters_count": 0
+    },
+    {
+      "table_id": "table_13_0",
+      "page_number": 13,
+      "rows": 4,
+      "columns": 1,
+      "metrics_count": 0,
+      "hyperparameters_count": 0
+    },
+    {
+      "table_id": "table_14_0",
+      "page_number": 14,
+      "rows": 9,
+      "columns": 1,
+      "metrics_count": 0,
+      "hyperparameters_count": 0
+    },
+    {
+      "table_id": "table_14_1",
+      "page_number": 14,
+      "rows": 10,
+      "columns": 1,
+      "metrics_count": 0,
+      "hyperparameters_count": 0
+    }
+  ],
+  "experiment_summary": []
+}
